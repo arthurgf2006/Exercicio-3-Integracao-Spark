@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Gerenciar Usuários</title>
+    <style>
+        body { font-family: 'Segoe UI', Arial, sans-serif; background-color: #f4f4f9; margin: 0; padding: 20px; }
+        .container { max-width: 800px; margin: auto; background: white; padding: 20px; border-radius: 8px; box-shadow: 0 4px 6px rgba(0,0,0,0.1); }
+        h2 { color: #333; }
+        form { margin-bottom: 20px; }
+        label { display: block; margin-bottom: 5px; font-weight: bold; }
+        input[type="text"], input[type="email"], input[type="password"] {
+            width: 100%; padding: 8px; margin-bottom: 15px; border: 1px solid #ccc; border-radius: 4px; box-sizing: border-box;
+        }
+        button { padding: 10px 15px; border: none; border-radius: 4px; color: white; cursor: pointer; font-weight: bold;}
+        .btn-insert { background-color: #007bff; }
+        .btn-update { background-color: #ffc107; color: black; }
+        .btn-delete { background-color: #dc3545; }
+        table { width: 100%; border-collapse: collapse; margin-top: 20px; }
+        table, th, td { border: 1px solid #ddd; }
+        th, td { padding: 10px; text-align: left; }
+        th { background-color: #f2f2f2; }
+        a { text-decoration: none; color: #007bff; font-weight: bold; }
+        a:hover {text-decoration: underline;}
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <h2>Integração Spark (Área Administrativa)</h2>
+    
+    <!-- 
+      TAG CUSTOMIZADA DE REGRA DO NEGÓCIO
+      Ao ler este HTML do lado do Java, procuramos <UM-USUARIO> e trocamos pelo nosso <form> injetado!
+    -->
+    <UM-USUARIO>
+
+    <hr>
+    <h2>Lista de Usuários no Banco</h2>
+    <table>
+        <thead>
+            <tr>
+                <th>ID</th>
+                <th>Nome</th>
+                <th>Email</th>
+                <th>Ações</th>
+            </tr>
+        </thead>
+        <tbody>
+            <!-- 
+               TAG CUSTOMIZADA DE REGRA DO NEGÓCIO 
+               Será substituida pelos elementos de linha "<tr>" e células "<td>"
+            -->
+            <LISTAR-USUARIO>
+        </tbody>
+    </table>
+</div>
+
+</body>
+</html>

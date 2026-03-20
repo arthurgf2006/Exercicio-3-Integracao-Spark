@@ -1,0 +1,32 @@
+services:
+  db:
+    image: postgres:13
+    container_name: postgres-db
+    environment:
+      POSTGRES_USER: ti2cc
+      POSTGRES_PASSWORD: ti@cc
+      POSTGRES_DB: ti2cc
+    ports:
+      - "5433:5432"
+    volumes:
+      # O PostgreSQL 13 entende que qualquer arquivo no initdb.d rodará na primeira criação do banco
+      - ./dump.sql:/docker-entrypoint-initdb.d/dump.sql
+    restart: always
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U ti2cc -d ti2cc"]
+      interval: 3s
+      timeout: 3s
+      retries: 5
+
+  app:
+    build: .
+    container_name: spark-app
+    depends_on:
+      db:
+        condition: service_healthy
+    environment:
+      # Variável para o Java descobrir que o banco de dados chama "db" dentro do Docker Network
+      - DB_HOST=db
+    ports:
+      - "6789:6789"
+    restart: always

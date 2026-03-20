@@ -1,0 +1,7 @@
+
+*.class            
+*.jar              
+target/            
+bin/
+*.log
+docker-compose.override.yml
